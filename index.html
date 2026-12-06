@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1b">
+<title>回声图鉴 · Echo Atlas</title>
+<link rel="stylesheet" href="style.css">
+<script src="tracks.js" defer></script>
+<script src="audio.js" defer></script>
+<script src="terrain.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="./"><i class="mark" aria-hidden="true">▂▆▃▇▂</i><span>回声图鉴 <small>ECHO ATLAS</small></span></a>
+  <div class="top-actions"><button id="mute" class="quiet" aria-pressed="false">◖ 音频开启</button><button id="open-log" class="outline">◷　游玩记录 <span id="log-count">0</span></button></div>
+</div></header>
+<main>
+  <div class="intro"><div><div class="eyebrow"><i></i> AN INTERACTIVE SOUND ATLAS</div><h1>回声图鉴<span>。</span></h1><p>探索四个声音场景，听见同一段旋律的不同可能。</p></div><span class="edition">SOUND STUDIES <b>01—04</b></span></div>
+  <div class="studio">
+    <section class="scene" aria-labelledby="scene-title">
+      <canvas id="terrain" aria-hidden="true"></canvas><div class="scene-grid"></div>
+      <div class="scene-top"><div><span class="chapter" id="chapter">01 / 04</span><h2 id="scene-title">唤醒声波</h2><p id="scene-en">AWAKEN THE WAVE</p></div><span class="live"><i></i><span id="live-label">等待播放</span></span></div>
+      <div class="scene-action" id="scene-action">
+        <button class="gesture" id="gesture" aria-describedby="gesture-help"><span id="gesture-icon">◎</span></button>
+        <div id="gesture-label">长按唤醒</div><p id="gesture-help">按住圆环，感受低音逐渐浮现</p>
+      </div>
+      <div class="scene-bottom"><span id="scene-status" role="status">准备就绪</span><span id="scene-metric">低音 35%</span></div>
+    </section>
+    <aside class="mixer" aria-labelledby="mixer-title">
+      <div class="mixer-head"><div><div class="eyebrow">SOUND MIXER</div><h2 id="mixer-title">声音调配台</h2></div><span class="sliders" aria-hidden="true">☷</span></div>
+      <label for="track">曲目 <small>TRACK</small></label><select id="track"></select>
+      <div id="mix-options"><div class="versions" aria-label="调配版本"><button data-version="A" aria-pressed="true">版本 A</button><button data-version="B" aria-pressed="false">版本 B</button></div>
+      <label for="instrument">音色 <small>INSTRUMENT</small></label><select id="instrument"></select>
+      <label for="bpm">速度 <output id="bpm-out"></output></label><input type="range" id="bpm" min="40" max="108">
+      <label for="meter">拍号 <small>METER</small></label><select id="meter"><option value="2">2/4</option><option value="3">3/4</option><option value="4">4/4</option></select>
+      <label for="accent">重拍力度 <output id="accent-out"></output></label><input type="range" id="accent" min="0" max="60">
+      <label for="bass">低音比例 <output id="bass-out"></output></label><input type="range" id="bass" min="0" max="65"></div>
+      <div id="blind" hidden></div>
+      <button id="play" class="primary">▶　播放试听</button>
+    </aside>
+  </div>
+  <section class="atlas" aria-labelledby="atlas-title"><div class="atlas-head"><h2 id="atlas-title">场景图鉴</h2><span id="progress">已完成 0 / 4</span></div><nav id="chapters" aria-label="声音场景"></nav></section>
+  <footer><span>ECHO ATLAS</span><div><a href="https://2018.makemepulse.com/">交互灵感</a><a href="https://hyt512.github.io/soundmixer/?v=live-mix-1">曲目与变量</a><a href="https://github.com/nbrosowsky/tonejs-instruments">采样</a> <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></div></footer>
+</main>
+<dialog id="archive"><div class="archive-header"><div><div class="eyebrow">PLAY HISTORY</div><h2>游玩记录</h2></div><button id="close-log" class="outline" aria-label="关闭">×</button></div><p>每局记录曲目、调配参数、操作和结果，保存在当前浏览器。</p><div class="archive-actions"><button id="export" class="outline">导出 JSON</button><button id="restart" class="primary">开始新一局</button></div><p id="storage-status" role="status"></p><div id="records"></div></dialog>
+</body>
+</html>
